@@ -32,4 +32,90 @@ Une fois installation terminée : cliquer sur "Reboot now"
 
 Fenêtre avec terminal : faut se log dessus et une fois cela fait, c'est bon.
 
+---
+
 ### 2nd Step : Set up the IP address
+
+Pour configurer une adresse IP, il va falloir créer un fichier de configuration yaml et l'assigner directement.
+
+Pour ce faire, les étapes à suivre sont :
+
+1. Vérifier l'adresse IP existante
+
+```
+    ip addr
+```
+
+Il faut regarder attentivement à l'endroit où est inscrit enp0s3 : ladresse IP actuelle est là. Dans mon cas c'était **10.0.2.15/24**
+.
+
+2. Éditer la configuation Netplan
+
+Netplan est un outil de configuration
+
+```
+sudo nano /etc/netplan/00-installer-config.yaml
+```
+
+S'il y a un **problème de permission**, il faut faire :
+
+```
+sudo chmod 600 /etc/netplan/00-installer-config.yaml
+sudo chown root:root /etc/netplan/00-installer-config.yaml
+```
+
+À partir de là, il faut écrire la configuration à la main (ctrl C - ctr V ne marche pas) :
+
+```
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: no
+      addresses:
+        - <nouvelle_adresse>
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 8.8.4.4
+```
+
+Puis faire :
+
+```
+sudo netplan generate
+```
+
+(Si pas d'erreurs, cela veut dire que cela a été appliqué)
+
+Il ne reste plus qu'à appliquer :
+
+```
+sudo netplan apply
+```
+
+3. Re-vérifier l'adresse IP (étape 1)
+
+```
+    ip addr
+```
+
+L'adresse a changé !
+
+4. Tester
+
+On peut vérifier cela avec un exemple simple :
+
+```
+ping -c 5 google.com
+```
+
+Le but : essayer d'avoir un retour du site sur 5 essais.
+
+---
+
+### 3rd Step : User cretation
+
+Il va falloir créer des nouveaux utilisateurs avec les droits "**sudo**" avant de s'attaquer à tout ce qui s'approche du ssh, des ports et du rooting.
+
+Beaucoup de lignes et beaucoup de commandes ... (A actualiser)
