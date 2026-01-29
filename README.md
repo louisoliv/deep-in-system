@@ -119,3 +119,39 @@ Le but : essayer d'avoir un retour du site sur 5 essais.
 Il va falloir créer des nouveaux utilisateurs avec les droits "**sudo**" avant de s'attaquer à tout ce qui s'approche du ssh, des ports et du rooting.
 
 Beaucoup de lignes et beaucoup de commandes ... (A actualiser)
+
+
+### 4th Step : Set up Firewall
+
+``` 
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+sudo ufw allow 2222/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 21/tcp
+
+sudo ufw enable
+sudo ufw status verbose
+```
+
+🎯 Audit justification :
+
+    2222 → administration distante sécurisée
+
+    80 → site WordPress
+
+    21 → FTP restreint
+
+
+
+#### 5th Step : Configure nami user
+
+ACL : Access Control Limit
+
+Once user **nami** correctly configured, we have to test if it works : 
+-  sudo setfacl -m u:nami:rx /backup
+- If the user nami is presnet, try to connect to the server from the host pc
+
+
+Installation of ftp : ```sudo apt install ftp```on the host pc.
