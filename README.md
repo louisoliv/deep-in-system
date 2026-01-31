@@ -155,3 +155,105 @@ Once user **nami** correctly configured, we have to test if it works :
 
 
 Installation of ftp : ```sudo apt install ftp```on the host pc.
+
+
+#### 6th Step : Install MySQL server
+
+Before doing this, some points have to be checked
+
+1. Check the Firewall(mandatory)
+
+```
+sudo ufw status verbose
+```
+
+Only ports needed, otherwise they have to be removed : 
+- 2222 : SSH
+- 21 : FTP
+- 30000 : FTP passive
+- 80 : HTTP (later for WordPress)
+
+**WARNING** : the port 3306 should not be open, it is the default port to access to MySQL.
+
+2. Check that MySQL is not already installed
+
+```
+mysql --version
+```
+
+If not found, it's good we'll install it later.
+
+
+3. Check that the server isn't listening to port 3306
+
+```
+sudo ss -tlnp | grep 3306
+```
+
+Wanted result : **nothing**.
+
+
+4. Check working without root
+
+```
+whoaim
+```
+
+Wanted result : **<you_hostname>** or **luffy**
+It has to be sudo user.
+
+
+5. Check local IP
+
+```
+hostname -I
+```
+
+Wanted result : **<ip_address>**.
+
+
+6. Install MySQL
+
+If everything is correct, then we can install MySQL server :
+
+```
+sudo apt update
+```
+
+```
+sudo apt install mysql-server
+```
+
+**WARNING** : Errors in the installaion ! 
+
+The reason : the network is set on Host Private Only annd it should be set on NAT !
+
+Without NAT, no access to internet which is needed to install MySQL Server.
+
+So in the configuration of VirtualBox, the network has to be NAT.
+Once done, restart de vm and try again.
+
+Problem with 21 port in host port (configuration of the vm) so change it to 2121 because otherwise you will not be able to connect with ftp.
+
+
+7. Check if it has been installed 
+
+```
+sudo systemctl status mysql
+```
+
+You must see : 
+
+```Active: active (running)```
+
+8. Test MySQL connection 
+
+```
+sudo mysql
+```
+
+You should have : 
+
+```mysql>```
+
+If yes : it is correctly installed !
