@@ -257,3 +257,37 @@ You should have :
 ```mysql>```
 
 If yes : it is correctly installed !
+
+
+#### 7th step : Check MySQL Server and configuration
+
+1. Open mysqld.cnf file to check the bind-address
+
+```
+sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf
+```
+
+You must see something like this : **```bind-address = 127.0.0.1```**
+
+2. Check the root account
+
+```
+sudo mysql
+```
+
+```
+SELECT user, host FROM mysql.user WHERE user='root';
+```
+
+Result expected : 
+
+``` root | localhost ```
+
+#### 8th step : Create WordPress database
+
+What a figth to get it. It works when I launch http://127.0.0.1:8080 .
+We had to change in the configuration of VirtualBox the host port because it wasn't working.
+
+LAST BIG PART TO TREAT : Backup part
+
+
