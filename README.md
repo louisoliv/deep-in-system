@@ -145,7 +145,7 @@ sudo ufw status verbose
 
 
 
-#### 5th Step : Configure nami user
+### 5th Step : Configure nami user
 
 ACL : Access Control Limit
 
@@ -157,7 +157,7 @@ Once user **nami** correctly configured, we have to test if it works :
 Installation of ftp : ```sudo apt install ftp```on the host pc.
 
 
-#### 6th Step : Install MySQL server
+### 6th Step : Install MySQL server
 
 Before doing this, some points have to be checked
 
@@ -259,7 +259,7 @@ You should have :
 If yes : it is correctly installed !
 
 
-#### 7th step : Check MySQL Server and configuration
+### 7th step : Check MySQL Server and configuration
 
 1. Open mysqld.cnf file to check the bind-address
 
@@ -283,7 +283,7 @@ Result expected :
 
 ``` root | localhost ```
 
-#### 8th step : Create WordPress database
+### 8th step : Create WordPress database
 
 What a figth to get it. It works when I launch http://127.0.0.1:8080 .
 We had to change in the configuration of VirtualBox the host port because it wasn't working.
@@ -291,3 +291,52 @@ We had to change in the configuration of VirtualBox the host port because it was
 LAST BIG PART TO TREAT : Backup part
 
 
+### 9th Step : Export the VM
+
+You have to shutdown the VM and then :
+- 1. Click on the VM (select it)
+- 2. Go to files
+- 3. Click on "Export a virtual device"
+- 4. Change the format settings and appliance settings if needed
+- 5. Click on "Finish"
+
+Then check if you have a **.ova** file.
+
+### 10th Step : Generate the SHA1 
+
+To do :
+```
+sha1sum <file_name>.ova > <file_name>.sha1
+```
+
+Check if it has been created : 
+```
+cat DeepInSystem.sha1 | cat -e
+```
+
+Expected result : 
+
+```
+a1b2c3d4e5f6...255bfef9560... deep-.ova$
+```
+
+For the audit : 1 dynamic route for ipv6. It's norma, due to auto-config. IPv6(SLAAC)
+IPv4 address is static.
+
+**IMPORTANT** : problem with connection with ssh ! 
+- I couldn't login with ssh access without using the password.
+- My ssh key in the vm was wrong, I forget to add ssh-ed.. at the beginning and luffy@server at the end...
+
+The command to edit the **ssh key** in the vm : 
+```
+sudo nano ~/.ssh/authorized_keys
+```
+
+**Now it works !**
+
+Also, it was needed to modify the ```sshd_config``` file for luffy : 
+```
+ Port 2222
+ PermitRootLogin no
+ PubkeyAuthentication yes
+```
